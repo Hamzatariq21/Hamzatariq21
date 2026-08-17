@@ -1,47 +1,39 @@
 # 21st MCP setup
 
-Two ways to get the 21st MCP server (UI component search, generation and
-publishing from [21st.dev](https://21st.dev)). Both talk to the same HTTP
-endpoint and read the same environment variable — pick one.
+The 21st MCP server (UI component search, generation and publishing from
+[21st.dev](https://21st.dev)) now comes from the `21st@21st` plugin, which
+ships its own server declaration. There is no separate `.mcp.json` in this
+repo — an earlier version had one, and it was removed because it declared a
+second server under the same name.
 
-Generate an API key at https://21st.dev/mcp first, then:
+For how the plugin is enabled on each surface — terminal, desktop, cloud —
+see [design-plugins-setup.md](./design-plugins-setup.md).
+
+## API key
+
+Generate one at https://21st.dev/mcp, then export it under the name the
+plugin reads:
 
 ```bash
-export API_KEY_21ST="..."      # add to your shell profile so it persists
+echo 'export API_KEY_21ST="..."' >> ~/.zshrc
+source ~/.zshrc
 ```
 
-## Option A — plugin (recommended)
+GUI apps don't read your shell profile. For the Desktop app on macOS, use
+`launchctl setenv API_KEY_21ST "..."` and restart the app, or set it in the
+local environment editor (environment dropdown in the prompt box, hover
+**Local**, gear icon).
 
-Bundles the MCP server *and* the four 21st skills (`21st-ai`, `21st-cli-use`,
-`21st-registry`, `21st-design-sync`) in one install:
-
-```
-/plugin marketplace add 21st-dev/claude-code-plugin
-/plugin install 21st@21st
-```
-
-Installs at user scope, so it applies to every project. Costs ~956 tokens
-of always-on context for the skill descriptions.
-
-## Option B — this repo's `.mcp.json`
-
-The committed `.mcp.json` registers the server at project scope, for this
-repo only, with no skills. Start Claude Code in the repo root and approve
-the `21st` server when prompted.
-
-Both options use `${API_KEY_21ST}`, so the key is never committed. If you
-install the plugin, this file becomes a redundant duplicate of the same
-server — harmless, but you can delete it.
-
-Verify either way with `/mcp` in-session, or `claude mcp list`.
+Verify with `claude mcp list` — you want `✓ Connected`. `! Needs
+authentication` means the key is missing or wrong, *unless* the domain is
+firewalled, which produces the same message.
 
 ## Notes
 
 - **Magic MCP is now the 21st MCP.** The old `@21st-dev/magic` stdio server
-  (`npx -y @21st-dev/magic@latest API_KEY="..."`) still works as a thin
-  compatibility proxy forwarding to this same endpoint, but new setups
-  should use the HTTP server directly. Delete any stale `@21st-dev/magic`
-  entry rather than running both.
+  still works as a thin compatibility proxy forwarding to the same
+  endpoint, but new setups should use the plugin. Delete any stale
+  `@21st-dev/magic` entry rather than running both.
 - **Old Magic console API keys were reset** and no longer authenticate.
   If you configured Magic MCP previously, generate a fresh key.
 - Avoid `claude mcp add ... --header "x-api-key: <literal key>"` — it writes
