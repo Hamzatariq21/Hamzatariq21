@@ -1,38 +1,51 @@
 # 21st MCP setup
 
-`.mcp.json` in the repo root registers the 21st MCP server (UI component
-search and generation from [21st.dev](https://21st.dev)).
+Two ways to get the 21st MCP server (UI component search, generation and
+publishing from [21st.dev](https://21st.dev)). Both talk to the same HTTP
+endpoint and read the same environment variable — pick one.
 
-## Getting a key
+Generate an API key at https://21st.dev/mcp first, then:
 
-1. Generate an API key at https://21st.dev/mcp
-2. Export it before launching Claude Code:
+```bash
+export API_KEY_21ST="..."      # add to your shell profile so it persists
+```
 
-   ```bash
-   export TWENTY_FIRST_API_KEY="..."
-   ```
+## Option A — plugin (recommended)
 
-   Put it in your shell profile (or a local secret manager) so it persists.
-   The key is read from the environment — never commit it.
+Bundles the MCP server *and* the four 21st skills (`21st-ai`, `21st-cli-use`,
+`21st-registry`, `21st-design-sync`) in one install:
 
-3. Start Claude Code in this repo and approve the `21st` server when prompted.
+```
+/plugin marketplace add 21st-dev/claude-code-plugin
+/plugin install 21st@21st
+```
 
-Check it connected with `/mcp`, or `claude mcp list`.
+Installs at user scope, so it applies to every project. Costs ~956 tokens
+of always-on context for the skill descriptions.
+
+## Option B — this repo's `.mcp.json`
+
+The committed `.mcp.json` registers the server at project scope, for this
+repo only, with no skills. Start Claude Code in the repo root and approve
+the `21st` server when prompted.
+
+Both options use `${API_KEY_21ST}`, so the key is never committed. If you
+install the plugin, this file becomes a redundant duplicate of the same
+server — harmless, but you can delete it.
+
+Verify either way with `/mcp` in-session, or `claude mcp list`.
 
 ## Notes
 
 - **Magic MCP is now the 21st MCP.** The old `@21st-dev/magic` stdio server
   (`npx -y @21st-dev/magic@latest API_KEY="..."`) still works as a thin
-  compatibility proxy, but it forwards to this same HTTP endpoint. New setups
-  should use the HTTP server directly, as configured here.
-- **Old Magic console API keys were reset** and no longer authenticate
-  anywhere. If you configured Magic MCP previously, generate a fresh key.
-- Alternative to editing config by hand:
-
-  ```bash
-  npx @21st-dev/cli@latest init --client claude
-  ```
-
+  compatibility proxy forwarding to this same endpoint, but new setups
+  should use the HTTP server directly. Delete any stale `@21st-dev/magic`
+  entry rather than running both.
+- **Old Magic console API keys were reset** and no longer authenticate.
+  If you configured Magic MCP previously, generate a fresh key.
+- Avoid `claude mcp add ... --header "x-api-key: <literal key>"` — it writes
+  the key in plaintext to `~/.claude.json`. Use the env var instead.
 - Legacy tool names (`21st_magic_component_builder`, `logo_search`, ...) are
   still accepted and translated server-side. Current names are `generate`,
   `search`, `get_inspiration`, `search_logo`.
