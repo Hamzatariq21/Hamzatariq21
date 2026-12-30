@@ -275,7 +275,8 @@ Follow the prototype. Read each file in `reference/screens/` before building its
 - 07:52 UTC, first Vercel project: 9 of 9 endpoints worked, in 4 runs within 30 seconds.
 - 08:05 to 08:08 UTC, second Vercel project, same code and region (iad1): 0 of 9 worked, in 3 runs. Every call got error 403, after 3 tries each.
 - From the development machine, all 9 worked throughout.
-- The cause is not known. It could be the server address, the Vercel project or a change on FPL's side. A few good runs close together do not prove a host works, so test any new host over at least a day.
+- 08:21 to 08:22 UTC, the second project redeployed with identical code: 9 of 9 in 2 runs. The old deployment, tested in the same minute, still got 0 of 9.
+- The likely cause is that FPL blocks some Vercel server addresses and not others, and each deployment or restart can land on either. This is not proven, because the addresses were not recorded. A few good runs close together do not prove a host works, so test any new host over at least a day.
 - The findings in section 5 came from the development machine and still stand.
 
 ### Phase 1: Foundations and Players
