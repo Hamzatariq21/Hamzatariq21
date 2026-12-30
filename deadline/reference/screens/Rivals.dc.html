@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Rivals</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&amp;family=Barlow:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#1B4DD8}a:hover{color:#12379E}
+button{font-family:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid #F2A65A;outline-offset:2px}
+</style>
+</helmet>
+<div style="min-height: 100vh; background: #EDF1F6; color: #101C2E; font-family: Barlow, sans-serif; font-size: 16px; line-height: 1.45">
+<header style="background: #101C2E; color: #FFFFFF">
+<div style="max-width: 1280px; margin: 0 auto; padding: 0 24px; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 28px">
+<span style="font-family: 'Barlow Condensed', sans-serif; font-size: 26px; font-weight: 700; padding: 12px 0">Deadline</span>
+<nav aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 4px; flex: 1 1 380px">
+<a href="Main.dc.html" style="min-height: 44px; display: flex; align-items: center; padding: 0 14px; border-radius: 8px; text-decoration: none; font-weight: 600; color: #D3DCE8">This week</a>
+<a href="Rivals.dc.html" aria-current="page" style="min-height: 44px; display: flex; align-items: center; padding: 0 14px; border-radius: 8px; text-decoration: none; font-weight: 600; background: #FFFFFF; color: #101C2E">Rivals</a>
+<a href="Transfers.dc.html" style="min-height: 44px; display: flex; align-items: center; padding: 0 14px; border-radius: 8px; text-decoration: none; font-weight: 600; color: #D3DCE8">Transfer review</a>
+<a href="Players.dc.html" style="min-height: 44px; display: flex; align-items: center; padding: 0 14px; border-radius: 8px; text-decoration: none; font-weight: 600; color: #D3DCE8">Players</a>
+</nav>
+<span style="font-size: 15px; color: #D3DCE8; padding: 8px 0"><strong style="color: #FFFFFF; font-weight: 600">Gameweek 11</strong> closes Sat 21 Nov, 15:00 Dubai</span>
+</div>
+</header>
+<div style="background: #FFE2BD; color: #4A2A05; font-size: 15px"><div style="max-width: 1280px; margin: 0 auto; padding: 8px 24px; box-sizing: border-box">Prototype. Player stats are real, up to Gameweek 10. The squad, transfers and rivals are examples until your team is connected.</div></div>
+
+<main style="box-sizing: border-box; max-width: 1280px; margin: 0 auto; padding: 32px 24px 56px; display: flex; flex-direction: column; gap: 24px">
+<div style="display: flex; flex-wrap: wrap; gap: 16px 32px; justify-content: space-between; align-items: end">
+<div style="flex: 1 1 520px; display: flex; flex-direction: column; gap: 6px">
+<p style="margin: 0; color: #4A586B; font-weight: 500">Example league, Gameweek 11 forecast</p>
+<h1 style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: clamp(38px, 5vw, 60px); line-height: 1; letter-spacing: -0.01em; text-wrap: balance">{{ headline }}</h1>
+</div>
+<div style="display: flex; flex-wrap: wrap; background: #D8E0EA; border-radius: 10px; padding: 4px; gap: 4px">
+<sc-for list="{{ modes }}" as="m" hint-placeholder-count="2">
+<button onClick="{{ m.pick }}" aria-pressed="{{ m.on }}" style="min-height: 44px; padding: 0 16px; border: 0; border-radius: 7px; font-size: 16px; font-weight: 600; background: {{ m.bg }}; color: #101C2E">{{ m.label }}</button>
+</sc-for>
+</div>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+<section style="flex: 1 1 360px; min-width: 0; background: #FFFFFF; border-radius: 14px; padding: 24px; box-sizing: border-box">
+<h2 style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-size: 28px; font-weight: 600; line-height: 1.1">League after this week</h2>
+<p style="margin: 4px 0 14px; color: #4A586B; font-size: 15px">Pick a rival to compare squads.</p>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<sc-for list="{{ table }}" as="r" hint-placeholder-count="5">
+<button onClick="{{ r.pick }}" aria-pressed="{{ r.on }}" style="text-align: left; min-height: 56px; border: 2px solid {{ r.border }}; background: {{ r.bg }}; border-radius: 10px; padding: 8px 12px; display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; gap: 10px; align-items: center; color: #101C2E; font-size: 16px">
+<span style="font-family: 'Barlow Condensed', sans-serif; font-size: 22px; font-weight: 700">{{ r.pos }}</span>
+<span style="min-width: 0"><span style="font-weight: 600; display: block">{{ r.n }}</span><span style="font-size: 14px; color: #4A586B">{{ r.sub }}</span></span>
+<span style="font-family: 'Barlow Condensed', sans-serif; font-size: 24px; font-weight: 700">{{ r.end }}</span>
+</button>
+</sc-for>
+</div>
+<p style="margin: 14px 0 0; font-size: 15px; color: #4A586B">Rival squads are from Gameweek 10. FPL shows their new picks only after the deadline, so this updates then.</p>
+</section>
+
+<section style="flex: 999 1 560px; min-width: 0; background: #FFFFFF; border-radius: 14px; padding: 24px; box-sizing: border-box; display: flex; flex-direction: column; gap: 22px">
+<div style="display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 16px; align-items: end">
+<div><div style="font-weight: 600">You</div><div style="font-family: 'Barlow Condensed', sans-serif; font-size: 64px; font-weight: 700; line-height: .9; color: #1B4DD8">{{ meX }}</div></div>
+<div style="font-weight: 600; text-align: center; padding-bottom: 6px">{{ gap }}</div>
+<div style="text-align: right"><div style="font-weight: 600">{{ rival }}</div><div style="font-family: 'Barlow Condensed', sans-serif; font-size: 64px; font-weight: 700; line-height: .9; color: #A83A08">{{ himX }}</div></div>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px 32px">
+<div>
+<h2 style="margin: 0 0 10px; font-size: 18px; font-weight: 600">Only you start them</h2>
+<sc-for list="{{ mine }}" as="p" hint-placeholder-count="3">
+<div style="display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 8px; padding: 9px 0; border-top: 1px solid #D5DDE7">
+<span><span style="font-weight: 600">{{ p.n }}</span> <span style="color: #4A586B; font-size: 14px">{{ p.t }}</span></span><span style="font-weight: 600">{{ p.xt }}</span>
+<span style="grid-column: 1 / -1; height: 8px; border-radius: 4px; background: #1B4DD8; width: {{ p.w }}"></span>
+</div>
+</sc-for>
+</div>
+<div>
+<h2 style="margin: 0 0 10px; font-size: 18px; font-weight: 600">Only they start them</h2>
+<sc-for list="{{ his }}" as="p" hint-placeholder-count="3">
+<div style="display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 8px; padding: 9px 0; border-top: 1px solid #D5DDE7">
+<span><span style="font-weight: 600">{{ p.n }}</span> <span style="color: #4A586B; font-size: 14px">{{ p.t }}</span></span><span style="font-weight: 600">{{ p.xt }}</span>
+<span style="grid-column: 1 / -1; height: 8px; border-radius: 4px; background: #D9622B; width: {{ p.w }}"></span>
+</div>
+</sc-for>
+</div>
+</div>
+
+<div style="background: #EDF1F6; border-radius: 10px; padding: 16px; display: flex; flex-direction: column; gap: 6px">
+<strong style="font-weight: 600">What decides this matchup</strong>
+<span>{{ read }}</span>
+</div>
+<p style="margin: 0; font-size: 15px; color: #4A586B"><strong style="font-weight: 600; color: #101C2E">Shared, so they cancel out:</strong> {{ both }}. You both captain {{ cap }}.</p>
+</section>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1360,"height":1000}}'>
+const RV = [{"n":"Offside Trap FC","t":598,"now":{"me":60.9,"him":65.7,"mine":[{"n":"Bogle","t":"LEE","x":4.0},{"n":"Justin","t":"LEE","x":3.8},{"n":"Ayari","t":"BHA","x":3.5}],"his":[{"n":"Isak","t":"LIV","x":6.4},{"n":"Van Hecke","t":"TOT","x":5.3},{"n":"Mbeumo","t":"MUN","x":4.4}],"both":["Haaland","Gabriel","Konsa","Tavernier","De Cuyper","Rogers","Groß","Raya"],"cap":"Haaland"},"plan":{"me":64.9,"him":65.7,"mine":[{"n":"E.Le Fée","t":"SUN","x":4.9},{"n":"Bogle","t":"LEE","x":4.0}],"his":[{"n":"Van Hecke","t":"TOT","x":5.3},{"n":"Mbeumo","t":"MUN","x":4.4}],"both":["Haaland","Isak","Gabriel","Konsa","Tavernier","De Cuyper","Rogers","Groß","Raya"],"cap":"Haaland"}},{"n":"Second Half Subs","t":581,"now":{"me":60.9,"him":63.0,"mine":[{"n":"Konsa","t":"ARS","x":5.1},{"n":"Rogers","t":"CHE","x":4.4},{"n":"Raya","t":"ARS","x":4.4},{"n":"Bogle","t":"LEE","x":4.0},{"n":"Justin","t":"LEE","x":3.8},{"n":"Ayari","t":"BHA","x":3.5}],"his":[{"n":"Van Hecke","t":"TOT","x":5.3},{"n":"Barry","t":"EVE","x":4.9},{"n":"E.Le Fée","t":"SUN","x":4.9},{"n":"Trafford","t":"LEE","x":4.4},{"n":"Hall","t":"NEW","x":3.9},{"n":"B.Fernandes","t":"MUN","x":3.9}],"both":["Haaland","Gabriel","Tavernier","De Cuyper","Groß"],"cap":"Haaland"},"plan":{"me":64.9,"him":63.0,"mine":[{"n":"Isak","t":"LIV","x":6.4},{"n":"Konsa","t":"ARS","x":5.1},{"n":"Rogers","t":"CHE","x":4.4},{"n":"Raya","t":"ARS","x":4.4},{"n":"Bogle","t":"LEE","x":4.0}],"his":[{"n":"Van Hecke","t":"TOT","x":5.3},{"n":"Barry","t":"EVE","x":4.9},{"n":"Trafford","t":"LEE","x":4.4},{"n":"Hall","t":"NEW","x":3.9},{"n":"B.Fernandes","t":"MUN","x":3.9}],"both":["Haaland","Gabriel","Tavernier","E.Le Fée","De Cuyper","Groß"],"cap":"Haaland"}},{"n":"Clean Sheet Club","t":566,"now":{"me":60.9,"him":64.9,"mine":[{"n":"De Cuyper","t":"BHA","x":4.7},{"n":"Groß","t":"BHA","x":4.4},{"n":"Raya","t":"ARS","x":4.4},{"n":"Bogle","t":"LEE","x":4.0},{"n":"Justin","t":"LEE","x":3.8},{"n":"Ayari","t":"BHA","x":3.5}],"his":[{"n":"N.Jackson","t":"AVL","x":5.2},{"n":"Barry","t":"EVE","x":4.9},{"n":"Rudoni","t":"COV","x":4.9},{"n":"Doku","t":"MCI","x":4.8},{"n":"Vuskovic","t":"BHA","x":4.5},{"n":"Trafford","t":"LEE","x":4.4}],"both":["Haaland","Gabriel","Konsa","Tavernier","Rogers"],"cap":"Haaland"},"plan":{"me":64.9,"him":64.9,"mine":[{"n":"Isak","t":"LIV","x":6.4},{"n":"E.Le Fée","t":"SUN","x":4.9},{"n":"De Cuyper","t":"BHA","x":4.7},{"n":"Groß","t":"BHA","x":4.4},{"n":"Raya","t":"ARS","x":4.4},{"n":"Bogle","t":"LEE","x":4.0}],"his":[{"n":"N.Jackson","t":"AVL","x":5.2},{"n":"Barry","t":"EVE","x":4.9},{"n":"Rudoni","t":"COV","x":4.9},{"n":"Doku","t":"MCI","x":4.8},{"n":"Vuskovic","t":"BHA","x":4.5},{"n":"Trafford","t":"LEE","x":4.4}],"both":["Haaland","Gabriel","Konsa","Tavernier","Rogers"],"cap":"Haaland"}},{"n":"Late Kick Off","t":549,"now":{"me":60.9,"him":59.1,"mine":[{"n":"Gabriel","t":"ARS","x":5.3},{"n":"Konsa","t":"ARS","x":5.1},{"n":"Tavernier","t":"BOU","x":5.0},{"n":"Justin","t":"LEE","x":3.8},{"n":"Ayari","t":"BHA","x":3.5}],"his":[{"n":"Barry","t":"EVE","x":4.9},{"n":"Evanilson","t":"BOU","x":4.3},{"n":"Rice","t":"ARS","x":4.0},{"n":"Dewsbury-Hall","t":"EVE","x":4.0},{"n":"Tarkowski","t":"EVE","x":3.7}],"both":["Haaland","De Cuyper","Rogers","Groß","Raya","Bogle"],"cap":"Haaland"},"plan":{"me":64.9,"him":59.1,"mine":[{"n":"Isak","t":"LIV","x":6.4},{"n":"Gabriel","t":"ARS","x":5.3},{"n":"Konsa","t":"ARS","x":5.1},{"n":"Tavernier","t":"BOU","x":5.0},{"n":"E.Le Fée","t":"SUN","x":4.9}],"his":[{"n":"Barry","t":"EVE","x":4.9},{"n":"Evanilson","t":"BOU","x":4.3},{"n":"Rice","t":"ARS","x":4.0},{"n":"Dewsbury-Hall","t":"EVE","x":4.0},{"n":"Tarkowski","t":"EVE","x":3.7}],"both":["Haaland","De Cuyper","Rogers","Groß","Raya","Bogle"],"cap":"Haaland"}}], MT = 587;
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { m: 'now', r: 0 }; }
+  renderVals() {
+    const { m, r } = this.state, R = RV[r], c = R[m], me = c.me;
+    const rows = RV.map((x, j) => ({ n: x.n, t: x.t, g: x[m].him, j })).concat([{ n: 'You', t: MT, g: me, j: -1 }]).sort((a, b) => b.t + b.g - a.t - a.g);
+    const place = rows.findIndex((x) => x.j < 0) + 1, lead = rows[0].j < 0 ? 0 : rows[0].t + rows[0].g - MT - me;
+    const mx = Math.max(...c.mine.concat(c.his).map((p) => p.x));
+    const f = (l) => l.map((p) => ({ ...p, xt: p.x.toFixed(1), w: p.x / mx * 100 + '%' }));
+    const d = me - c.him, ord = ['', '1st', '2nd', '3rd', '4th', '5th'][place];
+    const beat = RV.filter((x) => Math.abs(me - x[m].him) >= 0.05 && me > x[m].him).length, level = RV.filter((x) => Math.abs(me - x[m].him) < 0.05).length, lose = 4 - beat - level;
+    return {
+      headline: m === 'now' ? 'Leave your team alone and ' + lose + ' of 4 rivals outscore you.' : 'With the moves, ' + (lose ? 'only ' + lose + ' of 4 rivals outscores you.' : 'nobody outscores you.'),
+      modes: [['now', 'Team as it is'], ['plan', 'With recommended moves']].map(([k, l]) => ({ label: l, on: k === m, bg: k === m ? '#FFFFFF' : 'transparent', pick: () => this.setState({ m: k }) })),
+      table: rows.map((x, k) => ({ pos: k + 1, n: x.n, sub: x.t + ' now, +' + x.g.toFixed(1) + ' expected', end: (x.t + x.g).toFixed(0), on: x.j === r, bg: x.j < 0 ? '#101C2E08' : x.j === r ? '#FDEEE6' : '#FFFFFF', border: x.j === r ? '#D9622B' : x.j < 0 ? '#1B4DD8' : '#D5DDE7', pick: () => x.j >= 0 && this.setState({ r: x.j }) })),
+      meX: me.toFixed(1), himX: c.him.toFixed(1), rival: R.n, gap: Math.abs(d) < 0.05 ? 'Level' : d > 0 ? 'You lead by ' + d.toFixed(1) : 'You trail by ' + (-d).toFixed(1),
+      mine: f(c.mine), his: f(c.his), both: c.both.join(', '), cap: c.cap,
+      read: c.his.length ? c.his[0].n + ' is the biggest threat at ' + c.his[0].x.toFixed(1) + ' points. ' + (c.mine[0] ? c.mine[0].n + ' is your best answer at ' + c.mine[0].x.toFixed(1) + '. ' : '') + 'You are ' + ord + (lead ? ', about ' + lead.toFixed(0) + ' points off the top.' : '.') : 'You start the same eleven.'
+    };
+  }
+}
+</script>
+</body>
+</html>
