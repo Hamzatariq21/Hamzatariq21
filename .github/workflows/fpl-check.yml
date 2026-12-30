@@ -1,0 +1,22 @@
+# Phase 0 test: can GitHub's servers read FPL? Temporary, remove once decided.
+name: FPL data check
+on:
+  push:
+    branches: [claude/elegant-mendel-5qyc2x]
+    paths: [deadline/phase0/**, .github/workflows/fpl-check.yml]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      fail-fast: false
+      matrix:
+        machine: [1, 2, 3, 4]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node deadline/phase0/run-local.mjs
