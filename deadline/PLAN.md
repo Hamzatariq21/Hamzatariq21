@@ -270,7 +270,13 @@ Follow the prototype. Read each file in `reference/screens/` before building its
 
 **Done when:** all endpoints work from the deployed page. If they are blocked, stop and give Hamza options before building anything else.
 
-**Result, 30 December 2026: passed.** All 9 endpoints worked locally and from Vercel (Washington DC region) on every run. See section 5 for what was confirmed.
+**Result, 30 December 2026: NOT passed. FPL blocks Vercel at least some of the time.** Do not start Phase 1 until this is solved.
+
+- 07:52 UTC, first Vercel project: 9 of 9 endpoints worked, in 4 runs within 30 seconds.
+- 08:05 to 08:08 UTC, second Vercel project, same code and region (iad1): 0 of 9 worked, in 3 runs. Every call got error 403, after 3 tries each.
+- From the development machine, all 9 worked throughout.
+- The cause is not known. It could be the server address, the Vercel project or a change on FPL's side. A few good runs close together do not prove a host works, so test any new host over at least a day.
+- The findings in section 5 came from the development machine and still stand.
 
 ### Phase 1: Foundations and Players
 
