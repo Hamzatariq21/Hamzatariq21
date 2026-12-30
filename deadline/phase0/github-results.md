@@ -1,0 +1,7 @@
+# Can GitHub's servers read FPL?
+
+Each run uses 4 separate GitHub machines, and each checks all 9 FPL endpoints. Pushing a new row starts the next run.
+
+| Run | Time (UTC) | Machines with 9 of 9 | Notes |
+|---|---|---|---|
+| 52709234344 | 2026-12-30 08:10 | 4 of 4 | Vercel (iad1) got 0 of 9 at 08:08 and 08:12 |
