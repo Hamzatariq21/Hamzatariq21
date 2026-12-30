@@ -48,7 +48,7 @@ A private web app for one FPL manager. It answers three questions:
 | App | Next.js with TypeScript | One codebase for screens and server work |
 | Database | Supabase Postgres | Stores weekly forecasts, which FPL does not keep |
 | Hosting | Vercel | Simple deployment |
-| Hourly job | Supabase Cron calling a protected app route | Deadlines move each week, so a once-a-day job can miss them |
+| Hourly job | GitHub Actions, every 20 minutes. A protected app route is the backup | Deadlines move each week, so a once-a-day job can miss them. FPL blocks some Vercel servers, so the job does not run there (see Phase 0) |
 | Tests | Vitest for logic, Playwright for screens | |
 
 Keep the forecast, optimiser and review logic in plain TypeScript under `lib/`, with no database or screen code inside. That makes it easy to test.
@@ -58,7 +58,7 @@ Keep the forecast, optimiser and review logic in plain TypeScript under `lib/`, 
 - `FPL_ENTRY_ID`, Hamza's team ID. Kept in Vercel settings, not in this file, because the GitHub repository is public
 - `APP_PASSWORD` for the private login
 - `CRON_SECRET` for the hourly job
-- Supabase URL and server key. The server key must never reach the browser
+- `DATABASE_URL`, the Supabase database connection. Used instead of the Supabase URL and server key so each forecast is saved whole or not at all. It must never reach the browser. It is needed in Vercel and as a GitHub Actions secret
 
 The mini-league is chosen in the app, from the leagues returned for the team ID.
 
@@ -222,14 +222,14 @@ The "What to learn from this" panel must be generated from real figures. Only sh
 
 **Final forecasts are never edited.** The last snapshot before a deadline is locked. Every fair review depends on this.
 
-Turn on row level security for every table and allow access only from the server.
+Turn on row level security for every table and allow access only from the server. All tables live in a private `deadline` schema that Supabase does not expose to browsers.
 
 ## 8. The hourly job
 
-One protected route checks what is due. Running it twice must be harmless.
+One job checks what is due. It can be started by GitHub Actions or by the protected route. Running it twice must be harmless.
 
 1. **Every 6 hours:** refresh players, prices, injuries and fixtures, then update forecasts.
-2. **In the last 6 hours before a deadline:** refresh every hour. Lock the last forecast saved before the deadline.
+2. **In the last 6 hours before a deadline:** refresh every hour. In the last 90 minutes, refresh on every run. Lock the last forecast saved before the deadline.
 3. **After the deadline:** collect picks for the user and rivals.
 4. **After FPL finalises scores:** save results, update reviews and update the forecast scorecard.
 
@@ -291,6 +291,14 @@ Follow the prototype. Read each file in `reference/screens/` before building its
 - Forecasts match `golden.json` within 0.1.
 - Live player numbers match the FPL site for 5 players checked by hand.
 - **Forecasts are being saved before every deadline.** Start this as early as possible, because missed weeks cannot be recovered.
+
+**Result, 30 December 2026: built and tested, but not live. 3 of 4 items done.** Hamza approved starting after the Vercel redeploy worked.
+
+- Scoring: 6,562 of 6,562 rows match. A further 7,973 live rows, Gameweeks 1 to 17, also match with no differences.
+- Forecasts: all 3,360 match `golden.json`, largest difference 0.0005.
+- Live numbers: 12 figures for each of 5 players (Haaland, Raya, Rogers, Gabriel, Mbeumo) match FPL's data feed.
+- **Not done: forecasts are not being saved before deadlines yet.** The job works against a test database. It needs a live database, the `DATABASE_URL` secret in GitHub, and `collect.yml` on the default branch, because GitHub only runs timers from there.
+- Until then, raw FPL data for Gameweek 19 is being kept in `data/snapshots`.
 
 ### Phase 2: This week
 
