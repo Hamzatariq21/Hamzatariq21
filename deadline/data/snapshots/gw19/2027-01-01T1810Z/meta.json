@@ -1,0 +1,11 @@
+{
+  "gameweek": 19,
+  "savedAt": "2027-01-01T18:10:41.767Z",
+  "deadline": "2027-01-01T18:30:00Z",
+  "players": 695,
+  "withForecast": 386,
+  "sha256": {
+    "bootstrap-static": "e48757ad9e108c3f644f3ad0007386fba2f5534313408739a263a5f5bd8bd5be",
+    "fixtures": "9f029aa049f3d07326963209a9a6e33b2d09031365f1710e230c1404e56285e4"
+  }
+}
